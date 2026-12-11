@@ -31,22 +31,22 @@ d = turtle.Turtle()
 q = turtle.Turtle() #question
 r = turtle.Turtle() #reward/response?
 
-def q_turtle_presets():
+def q_turtle_presets(): #nested-called
     q.hideturtle()
     q.penup()
     q.color("white", "white")
     q.goto(q_spot)
 
-def question_picker():
+def question_picker(): #nested-called
     global easier
     global harder
     global question_text
-    global question_number
-    if question_number == 0:
+    global current_question_number
+    if current_question_number == 0:
         #tutorial_mode = True
         easier += 3
         return
-    elif question_number >= 3:
+    elif current_question_number >= 3:
         difficulty_picker = 0
         difficulty_picker = random.randint(1, 3)
         if difficulty_picker in [1, 3]:
@@ -58,7 +58,7 @@ def question_picker():
             difficulty_picker = 0
             return
         #check if stuck at 0.
-    elif question_number <= 15:
+    elif current_question_number <= 15:
         difficulty_picker = "n/a"
         difficulty_picker = random.choice("easy", "hard")
         if difficulty_picker == "easy":
@@ -73,34 +73,53 @@ def question_picker():
         easier += 1
         return
 
-def question_load():
+def question_master():
+    global easier
+    global harder
+    global easy_question
+    global hard_question
+    if easier > 0:
+        #easy_list = 
+        easy_question = random.randint(1, 10)
+    elif harder > 0:
+        hard_question = random.randint(1, 10)
+
+def question_load(): #manual call
     global q_key_pressed
     global tutorial_mode
-    global question_number
+    global current_question_number
     global easier
     global harder
     global question_text
-    global question_number
+    global hard_question
+    global easy_question
+    global previous_question_number
+    global current_question_number
+    previous_question_number = current_question_number - 1
+    if (current_question_number) ==
     q_turtle_presets()
     if tutorial_mode == True:
-        #question_number += 1
+        #current_question_number += 1
         q.write("Tutorial Question: Which of the following juices is a cold color?", align = "left", font = ("Impact", 30, "bold"))
     else:
         question_picker()
         q.write(question_text, align = "left", font = ("Impact", 30, "bold"))
         if easier > 0:
             easier -= 1
-            return
+            #return
         elif harder > 0:
             harder -= 1
-            return
+            #return
+    q.write(question_text)
 
 
-def a_choice_load():
+def a_choice_load(): #manual call
     global q_key_pressed  #question requested
     global correct
     global incorrect
     global tutorial_mode
+    global a_key_clicked
+    a_key_clicked = True
     a.hideturtle()
     a.shape("square")
     a.shapesize(stretch_wid = 50, stretch_len = 20, outline = 1)
@@ -120,3 +139,20 @@ def a_choice_wrong():
     global correct
     global incorrect
     global tutorial_mode
+
+def a_choice_selected():
+    global correct
+    global incorrect
+    global choice_selected
+    choice_selected = 
+    if 
+
+screen.listen()
+screen.onkey(question_load, "q")
+screen.onkey(a_choice_load, "a")
+
+question_load()
+a_choice_load()
+
+
+screen.mainloop()
