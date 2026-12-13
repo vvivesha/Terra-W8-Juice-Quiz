@@ -4,6 +4,8 @@ import random
 screen = turtle.Screen()
 screen.bgcolor("white")
 screen.title("Fruit Farm")
+root = tk.Tk()
+root.geometry(800x300)
 
 width = screen.window_width()
 height = screen.window_height()
@@ -33,7 +35,16 @@ r = turtle.Turtle() #reward/response?
 
 easier = 0
 harder = 0
-quest_text 
+question_text = "N/A"
+current_question_number = 0
+easy_question = 0
+hard_question = 0
+q_key_pressed = False #is this really being used...
+tutorial_mode = True
+previous_question_number = -1
+#correct = #need to work on using
+#incorrect = #need to work on using also
+a_key_clicked = False
 
 def q_turtle_presets(): #nested-called
     q.hideturtle()
@@ -83,38 +94,38 @@ def question_master():
     global harder
     global easy_question
     global hard_question
+    global question_text
     if easier > 0:
         #easy_list = 
         easy_question = random.randint(1, 10)
         if easy_question == 1:
-            q.write("Question: Is orange juice predominantly a breakfast or dinner juice?", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Question: Is orange juice predominantly a breakfast or dinner juice?"
         if easy_question == 2:
-            q.write("Question: What is one way to make juice?", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Question: What is one way to make juice?"
     elif harder > 0:
         hard_question = random.randint(1, 10)
         if hard_question == 1:
-            q.write("Question: Is soup a juice?", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Question: Is soup a juice?"
         if hard_question == 2:
-            q.write("Question: How do most people drink their juice (temperatures)?", align = "left", 30 ,"bold")
+            question_text = "Question: How do most people drink their juice (temperatures)?"
         if hard_question == 3:
-            q.write("Question: The first juice ever made was likely...", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Question: The first juice ever made was likely..."
         if hard_question == 4:
-            q.write("Question: Will you get Juiceosis (fake disease) from drinking 5-year-old juice??", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Question: Will you get Juiceosis (fake disease) from drinking 5-year-old juice??"
         if hard_question == 5:
-            q.write("Question: Is peach juice a thing?", align = "center", font = ("Impact", 30, "bold"))
+            question_text = "Question: Is peach juice a thing?"
         if hard_question == 6:
-            q.write("QUestion: Which is fake: honey juice or honeymelon?", align = "center", font = ("Impact", 30, "bold"))
+            question_text = "QUestion: Which is fake: honey juice or honeymelon?"
         if hard_question == 7:
-            q.write("Question: What is one way to make juice?", align = "center", font = ("Impact", 30, "bold"))
+            question_text = "Question: What is one way to make juice?"
         if hard_question == 8:
-            q.write("Is milk a juice?", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Is milk a juice?"
         if hard_question == 9:
-            q.write("Which juice is claimed to be the most popular?", align = "left", font = ("Impact", 30, "bold"))
+            question_text = "Which juice is claimed to be the most popular?"
 
 def question_load(): #manual call
     global q_key_pressed
     global tutorial_mode
-    global current_question_number
     global easier
     global harder
     global question_text
@@ -129,17 +140,17 @@ def question_load(): #manual call
     elif tutorial_mode == True:  #elif or just if??
         #current_question_number += 1
         if current_question_number == 0:
-            q.write("Select any answer (they're all correct) and explore the screen!", align = "left", font = ("Impact", 30, "bold"))
+            q.write("Select any answer (they're all correct) and explore the screen!", align = "left", font = ("Verdana", 20, "bold"))
         elif current_question_number == 1:
-            q.write("Tutorial Question: What is a key ingredient in apple juice??", align = "left", font = ("Impact", 30, "bold"))
+            q.write("Tutorial Question: What is a key ingredient in apple juice??", align = "left", font = ("Verdana", 20, "bold"))
         elif current_question_number == 2:
-            q.write("Tutorial Question: Which of the following juices is a cold color?", align = "left", font = ("Impact", 30, "bold"))
+            q.write("Tutorial Question: Which of the following juices is a cold color?", align = "left", font = ("Verdana", 20, "bold"))
         elif current_question_number == 3:
-            q.write("Tutorial QUestion: What is one kitchen appliance that you can use to make juice?", align = "left", font = ("Impact", 30, "bold"))
+            q.write("Tutorial QUestion: What is one kitchen appliance that you can use to make juice?", align = "left", font = ("Verdana", 20, "bold"))
 
     else:
         question_picker()
-        q.write(question_text, align = "left", font = ("Impact", 30, "bold"))
+        q.write(question_text, align = "left", font = ("Verdana", 20, "bold"))
         if easier > 0:
             easier -= 1
             #return
@@ -180,8 +191,8 @@ def a_choice_selected():
     global correct
     global incorrect
     global choice_selected
-    choice_selected = 
-    if 
+    #choice_selected = 
+    #if 
 
 screen.listen()
 screen.onkey(question_load, "q")
@@ -190,5 +201,5 @@ screen.onkey(a_choice_load, "a")
 question_load()
 a_choice_load()
 
-
-screen.mainloop()
+root.mainloop()
+#screen.mainloop()
