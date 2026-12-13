@@ -1,11 +1,12 @@
+import tkinter as tk
 import turtle
 import time
 import random
 screen = turtle.Screen()
 screen.bgcolor("white")
 screen.title("Fruit Farm")
-root = tk.Tk()
-root.geometry(800x300)
+# root = tk.Tk()
+# root.geometry("400x200")
 
 width = screen.window_width()
 height = screen.window_height()
@@ -198,8 +199,9 @@ screen.listen()
 screen.onkey(question_load, "q")
 screen.onkey(a_choice_load, "a")
 
+q_turtle_presets()
 question_load()
 a_choice_load()
 
-root.mainloop()
-#screen.mainloop()
+#root.mainloop()
+screen.mainloop()
