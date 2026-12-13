@@ -28,7 +28,9 @@ d_spot_y = c_spot_y - 50
 
 #q_spot = (a_spot_x, q_spot_y)
 q_spot = (a_spot_x, q_spot_y)
-a_spot = (a_spot_x, a_spot_y)
+#a_spot = (a_spot_x, a_spot_y)
+a_spot = (((width / 2) - 50), a_spot_y)
+a_spot_x2 = ((width / 2) - 50)
 b_spot = (a_spot_x, b_spot_y)
 c_spot = (a_spot_x, c_spot_y)
 d_spot = (a_spot_x, d_spot_y)
@@ -49,12 +51,17 @@ hard_question = 0
 q_key_pressed = False #is this really being used...
 tutorial_mode = True
 previous_question_number = -1
-#correct = #need to work on using
+correct = False #need to work on using
 #incorrect = #need to work on using also
 a_key_clicked = False
 
 #loading!!
 question_load_done = False
+a_ready = False
+b_ready = False
+c_ready = False
+d_ready = False
+load_done = False
 
 #answer choices:
 choice_validity = False
@@ -171,10 +178,10 @@ def question_load(): #manual call
             question_text = "Select any answer \n(they're all correct) \nand explore the screen!"
             question_load_done = True
             #return
-        elif current_question_number == 1:
+        if current_question_number == 1:
             q.clear()
             #q.write("Tutorial Question: What is a key ingredient in apple juice??", align = "center", font = ("Verdana", 20, "bold"))
-            question_text = "Tutorial Question: What is a key ingredient in apple juice??"
+            question_text = "Tutorial Question: \nWhat is a key ingredient \nin apple juice??"
         elif current_question_number == 2:
             q.clear()
             #q.write("Tutorial Question: Which of the following juices is a cold color?", align = "center", font = ("Verdana", 20, "bold"))
@@ -185,14 +192,14 @@ def question_load(): #manual call
             question_text = "Tutorial Question: What is one kitchen appliance that you can use to make juice?"
     else:
         question_picker()
-        q.write(question_text, align = "center", font = ("Verdana", 20, "bold"))
+        q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
         if easier > 0:
             easier -= 1
             #return
         elif harder > 0:
             harder -= 1
             #return
-    q.write(question_text, align = "center", font = ("Verdana", 20, "bold"))
+    q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
     return
 
 def choice_validifier():
@@ -211,11 +218,12 @@ def a_turtle_presets():
     global a_ready
     a.hideturtle()
     a.shape("square")
-    a.shapesize(stretch_wid = 50, stretch_len = 20, outline = 1)
-    a.color("gray", "gray")
+    a.shapesize(stretch_wid = 2, stretch_len = 18, outline = 1)
+    a.color("black", "white")
     a.penup()
     screen.bgcolor("pink")
-    a.goto(a_spot)
+    #a.goto(a_spot)
+    a.goto(((width / 2) - 135), 20)
     #a.showturtle()
     #a.hideturtle()
     a.seth(0)
@@ -233,6 +241,7 @@ def answer_a_text():
     global incorrect_choice
     global choice_validity
     screen.bgcolor("brown")
+    #a.clear()
     if a_ready == False:
         if current_question_number == 0:
             a_choice_text = "Try pressing a on your keyboard!"
@@ -273,11 +282,12 @@ def b_turtle_presets():
     global b_ready
     b.hideturtle()
     b.shape("square")
-    b.shapesize(stretch_wid = 50, stretch_len = 20, outline = 1)
-    b.color("gray", "gray")
-    b.penup()
+    b.shapesize(stretch_wid = 2, stretch_len = 18, outline = 1)
+    b.color("black", "red")
+    #b.penup()
     screen.bgcolor("purple")
-    b.goto(b_spot)
+    #b.goto(b_spot)
+    a.goto(((width / 2) - 135), 0)
     b.seth(0)
     b.forward(5)
     b.showturtle()
@@ -303,66 +313,108 @@ def answer_b_text():
         return
 
 def a_choice_load(): #manual call
-    global q_key_pressed  #question requested
-    global correct
-    global incorrect
+    #global q_key_pressed  #question requested
+    #global correct
+    #global incorrect
     global tutorial_mode
-    global a_key_clicked
+    #global a_key_clicked
+    global a_ready
     a_key_clicked = True
     a_turtle_presets()
     if tutorial_mode == True:
         a.write("<Press a to select>", align = "center", font = ("Courier New", 20, "normal"))
+        a_ready = True
+        return
     else:
+        answer_a_text()
         a.write(a_choice_text, align = "center", font = ("Courier New", 20, "normal"))
+        a_ready = True
+        return
 
 def a_choice_wrong():
     global correct
-    global incorrect
+    #global incorrect
     global tutorial_mode
 
 def a_choice_selected():
     global correct
-    global incorrect
+    #global incorrect
     global choice_selected
+    global choice_validity
+    global correct_msg
+    global wrong_msg
+    global yes_msgs #do i even have to globalize these 2 list-varaibles...?? meh. (xd)
+    global no_msgs
     #choice_selected = 
     #if 
+    no_msgs = ["brotha..", "broski that was ez tho..", "im offended.", "the door is right there btw", "you are WRONG.", "eugh", "ughh", "-_-", "ok-", "better luck next time", "AHAHAHAHAHAHAHAH", "congratulations, u phailed"]
+    yes_msgs = ["CORREEEECCT!", "okaaay champ!", "ayyy", "Okay genius!", ":D yaaa", "congrats", "wait are u using cheats tho-", "I had faith in the right person", "yay", "THANK YOU", "FINALLYYYY", "aaaaaaaa u did it!"]
+    correct_msg = random.choice(yes_msgs)
+    wrong_msg = random.choice(no_msgs)
+    if choice_validity == 1:
+        correct = True
+        a.clear()
+        a.color("white", "green")
+        a.stamp()
+        a.color("white", "white")
+        a.write(correct_msg)
+    if choice_validity != 1:
+        correct = False
+        a.clear()
+        a.color("white", "red")
+        a.stamp()
+        a.color("white", "white")
+        a.write(wrong_msg)
+    return
 
+# def frequent_check():
+#     if question_load_done == True:
+#         screen.listen()
+#         screen.onkey(question_load, "q")
+#         screen.onkey(a_choice_selected, "a")
+#         # screen.onkey(b_choice_load, "b")
+#         # screen.onkey(c_choice_load, "c")
+#         # screen.onkey(d_choice_load, "d")
+#         ## screen.ontimer(frequent_check, 500)
 
 def step_checker():
     global question_load_done
-    if question_load_done == True:
-        #a_choice_load()
-        answer_a_text()
-        question_load_done = False
-        if a_ready == True:
-            b_choice_load()
-            question_load_done = False
-            # if b_ready == True:
-            #     c_choice_load()
-            #     question_load_done = False
-            #     if c_ready == True:
-            #         d_choice_load()
-            #         question_load_done = False
-            #         if d_ready == True:
-            #             question_load_done = True
+    global a_ready
+    global b_ready
+    global c_ready
+    global d_ready
+    global load_done
+    if load_done == False:
+        if question_load_done == True:
+            a_choice_load()
+            ##answer_a_text()
+            if a_ready == True:
+                a_ready = False
+                tutorial_mode = False
+                a_choice_load()
+                if a_ready == True:
+                    b_choice_load()
+                    # if b_ready == True:
+                    #     c_choice_load()
+                    #     question_load_done = False
+                    #     if c_ready == True:
+                    #         d_choice_load()
+                    #         question_load_done = False
+                    #         if d_ready == True:
+                    #             question_load_done = True
+    if load_done == True:
+        frequent_check()
     screen.ontimer(step_checker, 500)
 
 q_turtle_presets()
 question_load()
+a_choice_load()
 step_checker()
 
 
-def frequent_check():
-    if question_load_done == True:
-        screen.listen()
-        screen.onkey(question_load, "q")
-        screen.onkey(a_choice_load, "a")
-        # screen.onkey(b_choice_load, "b")
-        # screen.onkey(c_choice_load, "c")
-        # screen.onkey(d_choice_load, "d")
-        # screen.ontimer(frequent_check, 500)
 
-frequent_check()
+
+#frequent_check()
 
 
 # screen.listen()
