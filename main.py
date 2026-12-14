@@ -67,6 +67,10 @@ load_done = False
 choice_validity = False
 correct_choice = "N/A"
 incorrect_choice = "N/A"
+no_msgs = ["brotha..", "broski that was ez tho..", "im offended.", "the door is right there btw", "you are WRONG.", "eugh", "ughh", "-_-", "ok-", "better luck next time", "AHAHAHAHAHAHAHAH", "congratulations, u phailed"]
+yes_msgs = ["CORREEEECCT!", "okaaay champ!", "ayyy", "Okay genius!", ":D yaaa", "congrats", "wait are u using cheats tho-", "I had faith in the right person", "yay", "THANK YOU", "FINALLYYYY", "aaaaaaaa u did it!"]
+correct_msg = random.choice(yes_msgs)
+wrong_msg = random.choice(no_msgs)
 
 def q_turtle_presets(): #nested-called
     q.hideturtle()
@@ -244,11 +248,13 @@ def answer_a_text():
     #a.clear()
     if a_ready == False:
         if current_question_number == 0:
-            a_choice_text = "Try pressing a on your keyboard!"
-            a_ready = True #working?
+            current_question_number = 1  #wanna skip the part that it ='s 0.
+            # a_choice_text = "Try pressing a on your keyboard!"
+            # a_ready = True #working?
         if current_question_number == 1:
             correct_choice = "a" #correct = self
-            a_choice_text = "Predominantly breakfast"
+            #a_choice_text = "Predominantly breakfast"
+            a_choice_text = "Apple(s)"
             a_ready = True
             #answer_b_text()
         if current_question_number == 2:
@@ -283,11 +289,12 @@ def b_turtle_presets():
     b.hideturtle()
     b.shape("square")
     b.shapesize(stretch_wid = 2, stretch_len = 18, outline = 1)
-    b.color("black", "red")
+    b.color("black", "white")
     #b.penup()
+    b.penup() #?? or wait a bit for testing's sake..??
     screen.bgcolor("purple")
     #b.goto(b_spot)
-    a.goto(((width / 2) - 135), 0)
+    b.goto(((width / 2) - 135), 0)
     b.seth(0)
     b.forward(5)
     b.showturtle()
@@ -302,14 +309,47 @@ def answer_b_text():
     global choice_validity
     if b_ready == False:
         if current_question_number == 0:
-            b_choice_text = "or you can press b!"
-            b_ready = True
+            # b_choice_text = "or you can press b!"
+            #b_ready = True
+            current_question_number = 1
         if current_question_number == 1:
-            b_choice_text = "Predominantly used for lunch"
+            #b_choice_text = "Predominantly used for lunch"
+            b_choice_text = "Peach(es)"
             # correct_choice = "a"
             b_ready = True
     if b_ready == True:
         b_turtle_presets()
+        return
+
+def c_turtle_presets()
+    global c_ready
+    c.hideturtle()
+    c.shape("square")
+    c.shapesize(stretch_wid = 2, stretch_len = 18, outline = 1)
+    c.color("black", "white")
+    c.penup()  #wait..? or nah?
+    screen.bgcolor("red")
+    c.goto(((width / 2) - 135), -20)
+    c.seth(0)
+    c.forward(5)
+    c.showturtle()
+    c_ready = True
+    return
+
+def answer_c_text():
+    global c_ready
+    global current_question_number
+    global incorrect_choice
+    global correct_choice
+    global choice_validity
+    if c_ready == False:
+        if current_question_number == 0:
+            current_question_number = 1
+        if current_question_number == 1:
+            c_choice_text = "Pomegranates"
+            c_ready = True
+    if c_ready == True:
+        c_turtle_presets()
         return
 
 def a_choice_load(): #manual call
@@ -319,9 +359,10 @@ def a_choice_load(): #manual call
     global tutorial_mode
     #global a_key_clicked
     global a_ready
-    a_key_clicked = True
+    #a_key_clicked = True
     a_turtle_presets()
     if tutorial_mode == True:
+        a.clear()
         a.write("<Press a to select>", align = "center", font = ("Courier New", 20, "normal"))
         a_ready = True
         return
@@ -331,15 +372,44 @@ def a_choice_load(): #manual call
         a_ready = True
         return
 
-def a_choice_wrong():
-    global correct
-    #global incorrect
+def b_choice_load():
     global tutorial_mode
+    global b_ready
+    global b_choice_text
+    b_turtle_presets()
+    if tutorial_mode == True:
+        b.clear()
+        b.write("<Press b to select>", align = "center", font = ("Courier New", 20, "normal"))
+        b_ready = True
+        return
+    else:
+        answer_b_text()
+        b.write(b_choice_text, align = "center", font = ("Courier New", 20, "normal"))
+        b_ready = True
+        return
+
+def c_choice_load():
+    global tutorial_mode
+    global c_ready
+    global c_choice_text
+    c_turtle_presets()
+    if tutorial_mode == True:
+        c.clear()
+        c.write("<Press c to select>", algin = "center", font = ("Courier New", 20, "normal"))
+        c_ready = True
+        return
+    else: answer_c_text()
+    c.write(c_choice_text)
+
+# def a_choice_wrong():
+#     global correct
+#     #global incorrect
+#     global tutorial_mode
 
 def a_choice_selected():
     global correct
     #global incorrect
-    global choice_selected
+    #global choice_selected
     global choice_validity
     global correct_msg
     global wrong_msg
@@ -347,10 +417,6 @@ def a_choice_selected():
     global no_msgs
     #choice_selected = 
     #if 
-    no_msgs = ["brotha..", "broski that was ez tho..", "im offended.", "the door is right there btw", "you are WRONG.", "eugh", "ughh", "-_-", "ok-", "better luck next time", "AHAHAHAHAHAHAHAH", "congratulations, u phailed"]
-    yes_msgs = ["CORREEEECCT!", "okaaay champ!", "ayyy", "Okay genius!", ":D yaaa", "congrats", "wait are u using cheats tho-", "I had faith in the right person", "yay", "THANK YOU", "FINALLYYYY", "aaaaaaaa u did it!"]
-    correct_msg = random.choice(yes_msgs)
-    wrong_msg = random.choice(no_msgs)
     if choice_validity == 1:
         correct = True
         a.clear()
@@ -367,15 +433,66 @@ def a_choice_selected():
         a.write(wrong_msg)
     return
 
-# def frequent_check():
-#     if question_load_done == True:
-#         screen.listen()
-#         screen.onkey(question_load, "q")
-#         screen.onkey(a_choice_selected, "a")
-#         # screen.onkey(b_choice_load, "b")
-#         # screen.onkey(c_choice_load, "c")
-#         # screen.onkey(d_choice_load, "d")
-#         ## screen.ontimer(frequent_check, 500)
+def b_choice_selected():
+    global correct
+    global choice_validity
+    global correct_msg
+    global wrong_msg
+    global yes_msgs
+    global no_msgs
+    if choice_validity == 2:
+        correct = True
+        b.clear()
+        b.color("white", "white")
+        b.stamp()
+        b.color("white", "white")
+        b.write(correct_msg)
+    if choice_validity != 2:
+        correct = False
+        b.clear()
+        b.color("white", "red")
+        b.stamp()
+        b.color("white", "white")
+        b.write(wrong_msg)
+    return
+
+def c_selected():
+    global correct
+    global choice_validity
+    global correct_msg
+    global wrong_msg
+    global yes_msgs
+    global no_msgs
+    if choice_validity == 3:
+        correct = True
+        c.clear()
+        c.color("white", "white")
+        c.stamp()
+        c.color("white", "white")
+        c.write(correct_msg)
+    if choice_validity != 3:
+        correct = False
+        c.clear()
+        c.color("white", "white")
+        c.write(wrong_msg)
+    return
+
+def frequent_check():
+    if question_load_done == True:
+        screen.listen()
+        #screen.onkey(question_load, "q")  #??? should leave or get ride/move it...??
+        screen.onkey(a_choice_selected, "a")
+        screen.onkey(b_choice_selected, "b")
+        screen.onkey(c_choice_selected, "c")
+        screen.onkey(d_choice_selected, "d")
+        # screen.onkey(b_choice_load, "b")
+        # screen.onkey(c_choice_load, "c")
+        # screen.onkey(d_choice_load, "d")
+        ## screen.ontimer(frequent_check, 500)
+    return
+
+# screen.listen()
+# screen.onkey(a_choice_selected, "a")
 
 def step_checker():
     global question_load_done
@@ -394,14 +511,16 @@ def step_checker():
                 a_choice_load()
                 if a_ready == True:
                     b_choice_load()
-                    # if b_ready == True:
-                    #     c_choice_load()
-                    #     question_load_done = False
-                    #     if c_ready == True:
-                    #         d_choice_load()
-                    #         question_load_done = False
+                    if b_ready == True:
+                        c_choice_load()
+                        question_load_done = False
+                        if c_ready == True:
+                            d_choice_load()
+                            question_load_done = False
                     #         if d_ready == True:
                     #             question_load_done = True
+                    #             frequent_check()
+                                
     if load_done == True:
         frequent_check()
     screen.ontimer(step_checker, 500)
