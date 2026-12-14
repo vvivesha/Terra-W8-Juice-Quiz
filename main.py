@@ -321,7 +321,7 @@ def answer_b_text():
         b_turtle_presets()
         return
 
-def c_turtle_presets()
+def c_turtle_presets():
     global c_ready
     c.hideturtle()
     c.shape("square")
