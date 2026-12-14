@@ -352,6 +352,37 @@ def answer_c_text():
         c_turtle_presets()
         return
 
+def d_turtle_presets():
+    global d_ready
+    d.hideturtle()
+    d.shape("square")
+    d.shapesize(stretch_wid = 2, stretch_len = 18, outline = 1)
+    d.color("black", "white")
+    d.penup()
+    screen.bgcolor("green")
+    d.goto(((width / 2) - 135), -40)
+    d.seth(0)
+    d.forward(5)
+    d.showturtle()
+    d_ready = True
+    return
+
+def d_choice_text():
+    global d_ready
+    global current_question_number
+    global incorrect_choice
+    global correct_choice
+    global choice_validity
+    if d_ready == False:
+        if current_question_number == 0:
+            current_question_number = 1:
+        if current_question_number == 1:
+            d_choice_text = "Avocado"
+            d_ready = True
+    if d_ready == True:
+        d_turtle_presets()
+        return
+
 def a_choice_load(): #manual call
     #global q_key_pressed  #question requested
     #global correct
@@ -395,12 +426,30 @@ def c_choice_load():
     c_turtle_presets()
     if tutorial_mode == True:
         c.clear()
-        c.write("<Press c to select>", algin = "center", font = ("Courier New", 20, "normal"))
+        c.write("<Press c to select>", align = "center", font = ("Courier New", 20, "normal"))
         c_ready = True
         return
-    else: answer_c_text()
-    c.write(c_choice_text)
+    else:
+        answer_c_text()
+        c.write(c_choice_text)
+        c_ready = True
+        return
 
+def d_choice_load():
+    global tutorial_mode
+    global d_ready
+    global d_choice_text
+    d_turtle_presets()
+    if tutorial_mode == True:
+        d.clear()
+        c.write("<Press d to select?", align = "center", font = ("Courier New", 20, "normal"))
+        d_ready = True
+        return
+    else:
+        answer_d_text()
+        d.write(d_choice_text) 
+        d_ready = True
+        return
 # def a_choice_wrong():
 #     global correct
 #     #global incorrect
@@ -517,9 +566,9 @@ def step_checker():
                         if c_ready == True:
                             d_choice_load()
                             question_load_done = False
-                    #         if d_ready == True:
-                    #             question_load_done = True
-                    #             frequent_check()
+                            if d_ready == True:
+                                question_load_done = True
+                                frequent_check()
                                 
     if load_done == True:
         frequent_check()
