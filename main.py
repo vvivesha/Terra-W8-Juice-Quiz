@@ -73,6 +73,11 @@ yes_msgs = ["CORREEEECCT!", "okaaay champ!", "ayyy", "Okay genius!", ":D yaaa", 
 correct_msg = random.choice(yes_msgs)
 wrong_msg = random.choice(no_msgs)
 
+a_choice_text = "N/A"
+b_choice_text = "N/A"
+c_choice_text = "N/A"
+d_choice_text = "N/A"
+
 def q_turtle_presets(): #nested-called
     q.hideturtle()
     q.penup()
@@ -105,7 +110,7 @@ def question_picker(): #nested-called
         #check if stuck at 0.
     elif current_question_number >= 15:
         difficulty_picker = "n/a"
-        difficulty_picker = random.choice("easy", "hard", "hard")
+        difficulty_picker = random.choice(["easy", "hard", "hard"])
         if difficulty_picker == "easy":
             easier += 1
             difficulty_picker = "n/a"
@@ -224,6 +229,7 @@ def question_load(): #manual call
             return
 
 def choice_validifier():
+    global correct_choice
     global choice_validity
     if choice_validity == 1:
         correct_choice = "a"
@@ -261,6 +267,7 @@ def answer_a_text():
     global correct_choice
     global incorrect_choice
     global choice_validity
+    global a_choice_text
     screen.bgcolor("brown")
     #a.clear()
     if a_ready == False:
@@ -296,9 +303,10 @@ def answer_a_text():
                     choice_validifier()
                     #a_turtle_presets()
                     a_ready = True
+        return
     if a_ready == True:
         a_turtle_presets()
-        screen.bgcolor("black")
+        #screen.bgcolor("black")
         return
         #answer_b_text()
 
@@ -325,6 +333,7 @@ def answer_b_text():
     global incorrect_choice
     global correct_choice
     global choice_validity
+    global b_choice_text
     if b_ready == False:
         if current_question_number == 0:
             # b_choice_text = "or you can press b!"
@@ -359,6 +368,7 @@ def answer_c_text():
     global current_question_number
     global incorrect_choice
     global correct_choice
+    global c_choice_text
     global choice_validity
     if c_ready == False:
         if current_question_number == 0:
@@ -386,9 +396,10 @@ def d_turtle_presets():
     d_ready = True
     return
 
-def d_choice_text():
+def answer_d_text():
     global d_ready
     global current_question_number
+    global d_choice_text
     global incorrect_choice
     global correct_choice
     global choice_validity
@@ -409,22 +420,26 @@ def a_choice_load(): #manual call
     global tutorial_mode
     #global a_key_clicked
     global a_ready
+    global a_choice_text
     #a_key_clicked = True
     #screen.bgcolor("green")
     a_turtle_presets()
+    tutorial_mode = False
     if tutorial_mode == True:
+        screen.bgcolor("red")
         a.goto(((width / 2) - 135), 0)
         #a.clear()
         a.write("<Press a to select>", align = "center", font = ("Courier New", 20, "normal"))
         a.goto(((width / 2) - 135), 20)
         a_ready = True
-        #screen.bgcolor("green")
         return
     else:
+        screen.bgcolor("green")
         answer_a_text()
         #screen.bgcolor("blue")
         a.write(a_choice_text, align = "center", font = ("Courier New", 20, "normal"))
         a_ready = True
+        screen.bgcolor("black")
         return
 
 def b_choice_load():
@@ -432,6 +447,7 @@ def b_choice_load():
     global b_ready
     global b_choice_text
     b_turtle_presets()
+    tutorial_mode = False
     if tutorial_mode == True:
         #b.clear()
         b.goto(((width / 2) - 135), -50)
@@ -450,6 +466,7 @@ def c_choice_load():
     global c_ready
     global c_choice_text
     c_turtle_presets()
+    tutorial_mode = False
     if tutorial_mode == True:
         #c.clear()
         c.goto(((width / 2) - 135), -100)
@@ -467,6 +484,7 @@ def d_choice_load():
     global tutorial_mode
     global d_ready
     global d_choice_text
+    tutorial_mode = False
     d_turtle_presets()
     if tutorial_mode == True:
         #d.clear()
@@ -519,7 +537,7 @@ def a_choice_selected():
         a.color("white", "red")
         a.stamp()
         a.color("white", "white")
-        a.write(wrong_msg)
+        a.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     # if correct_choice == "a":
     return
 
@@ -549,7 +567,7 @@ def b_choice_selected():
         b.color("white", "red")
         b.stamp()
         b.color("white", "white")
-        b.write(wrong_msg)
+        b.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     return
 
 def c_choice_selected():
@@ -576,7 +594,7 @@ def c_choice_selected():
         choice_validifier()
         #c.clear()
         c.color("white", "white")
-        c.write(wrong_msg)
+        c.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     return
 
 def d_choice_selected():
@@ -603,13 +621,13 @@ def d_choice_selected():
         choice_validifier()
         #d.clear()
         d.color("white", "white")
-        d.write(wrong_msg)
+        d.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     return
             
 
 def frequent_check():
     if question_load_done == True:
-        screen.bgcolor("pink")
+        #screen.bgcolor("pink")
         screen.listen()
         #screen.onkey(question_load, "q")  #??? should leave or get ride/move it...??
         screen.onkey(a_choice_selected, "a")
@@ -668,23 +686,32 @@ def step_checker():
                                 #frequent_check()             
     # if load_done == True:
     #     frequent_check()
-    screen.bgcolor("blue")
+    #screen.bgcolor("blue")
     frequent_check()
     screen.ontimer(step_checker, 500)
+
+def load_complete():
+    global load_done
+    screen.bgcolor("purple")
+    if load_done == True:
+        step_checker()
+        screen.ontimer(load_complete, 500)
+
+load_complete()
 
 def new_question():
     screen.bgcolor("blue")
     question_load()
     step_checker()
 
-screen.listen()
-screen.onkey(new_question, "q")
+# screen.listen()
+# screen.onkey(new_question, "q")
 q_turtle_presets()
 question_load()
 #a_choice_load()
 step_checker()
 
-screen.bgcolor("purple")
+#screen.bgcolor("purple")
 
 
 #frequent_check()
