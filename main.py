@@ -268,42 +268,44 @@ def answer_a_text():
     global incorrect_choice
     global choice_validity
     global a_choice_text
-    screen.bgcolor("brown")
+    #screen.bgcolor("brown")
     #a.clear()
-    if a_ready == False:
-        if current_question_number == 0:
-            current_question_number = 1  #wanna skip the part that it ='s 0.
-            # a_choice_text = "Try pressing a on your keyboard!"
-            # a_ready = True #working?
-        if current_question_number == 1:
-            correct_choice = "a" #correct = self
-            #a_choice_text = "Predominantly breakfast"
-            a_choice_text = "Apple(s)"
-            a_ready = True
-            #answer_b_text()
-        if current_question_number == 2:
-            choice_validity = random.randint(1, 4)
+    # if a_ready == False:
+    if current_question_number == 0:
+        current_question_number = 1  #wanna skip the part that it ='s 0.
+        # a_choice_text = "Try pressing a on your keyboard!"
+        # a_ready = True #working?
+    if current_question_number == 1:
+        correct_choice = "a" #correct = self
+        #a_choice_text = "Predominantly breakfast"
+        a_choice_text = "Apples"
+        a_ready = True
+        #a.color("black", "green")
+        return
+        #answer_b_text()
+    if current_question_number == 2:
+        choice_validity = random.randint(1, 4)
+        choice_validifier()
+        if correct_choice == "a":
+            a_choice_text = "Prune juice"
+            correct_choice = "a"
+        #if choice_validity in [2, 3, 4]:
+        if correct_choice != "a":
+            a_choice_text = "Apple juice"
+            choice_validifier()
+        #return
+        if current_question_number == 3: 
+            choice_validity - random.randint(1, 4)
             choice_validifier()
             if correct_choice == "a":
-                a_choice_text = "Prune juice"
-                correct_choice = "a"
-            #if choice_validity in [2, 3, 4]:
+                a_choice_text = "Squeezing the fruit (ex: lemons)"
+            #if choice validity in [2, 3, 4]:
             if correct_choice != "a":
-                a_choice_text = "Apple juice"
+                a_choice_text = "Rolling the fruit on the counter"
                 choice_validifier()
-            #return
-            if current_question_number == 3: 
-                choice_validity - random.randint(1, 4)
-                choice_validifier()
-                if correct_choice == "a":
-                    a_choice_text = "Squeezing the fruit (ex: lemons)"
-                #if choice validity in [2, 3, 4]:
-                if correct_choice != "a":
-                    a_choice_text = "Rolling the fruit on the counter"
-                    choice_validifier()
-                    #a_turtle_presets()
-                    a_ready = True
-        return
+                #a_turtle_presets()
+                a_ready = True
+    return
     if a_ready == True:
         a_turtle_presets()
         #screen.bgcolor("black")
@@ -334,16 +336,19 @@ def answer_b_text():
     global correct_choice
     global choice_validity
     global b_choice_text
-    if b_ready == False:
-        if current_question_number == 0:
-            # b_choice_text = "or you can press b!"
-            #b_ready = True
-            current_question_number = 1
-        if current_question_number == 1:
-            #b_choice_text = "Predominantly used for lunch"
-            b_choice_text = "Peach(es)"
-            # correct_choice = "a"
-            b_ready = True
+    # if b_ready == False:
+    if current_question_number == 0:
+        # b_choice_text = "or you can press b!"
+        #b_ready = True
+        current_question_number = 1
+    if current_question_number == 1:
+        b.color("black", "green")
+        b.stamp()
+        #b_choice_text = "Predominantly used for lunch"
+        b_choice_text = "Peach(es)"
+        # correct_choice = "a"
+        b_ready = True
+        return
     if b_ready == True:
         b_turtle_presets()
         return
@@ -370,12 +375,15 @@ def answer_c_text():
     global correct_choice
     global c_choice_text
     global choice_validity
-    if c_ready == False:
-        if current_question_number == 0:
-            current_question_number = 1
-        if current_question_number == 1:
-            c_choice_text = "Pomegranates"
-            c_ready = True
+    # if c_ready == False:
+    if current_question_number == 0:
+        current_question_number = 1
+    if current_question_number == 1:
+        c.color("black", "green")
+        c.stamp()
+        c_choice_text = "Pomegranates"
+        c_ready = True
+        return
     if c_ready == True:
         c_turtle_presets()
         return
@@ -403,12 +411,15 @@ def answer_d_text():
     global incorrect_choice
     global correct_choice
     global choice_validity
-    if d_ready == False:
-        if current_question_number == 0:
-            current_question_number = 1
-        if current_question_number == 1:
-            d_choice_text = "Avocado"
-            d_ready = True
+    # if d_ready == False:
+    if current_question_number == 0:
+        current_question_number = 1
+    if current_question_number == 1:
+        d.color("black", "green")
+        d.stamp()
+        d_choice_text = "Avocado"
+        d_ready = True
+        return
     if d_ready == True:
         d_turtle_presets()
         return
@@ -426,7 +437,7 @@ def a_choice_load(): #manual call
     a_turtle_presets()
     tutorial_mode = False
     if tutorial_mode == True:
-        screen.bgcolor("red")
+        #screen.bgcolor("red")
         a.goto(((width / 2) - 135), 0)
         #a.clear()
         a.write("<Press a to select>", align = "center", font = ("Courier New", 20, "normal"))
@@ -434,12 +445,13 @@ def a_choice_load(): #manual call
         a_ready = True
         return
     else:
-        screen.bgcolor("green")
+        #screen.bgcolor("green")
         answer_a_text()
         #screen.bgcolor("blue")
+        a.goto(((width / 2) - 135), 0)
         a.write(a_choice_text, align = "center", font = ("Courier New", 20, "normal"))
         a_ready = True
-        screen.bgcolor("black")
+        #screen.bgcolor("black")
         return
 
 def b_choice_load():
@@ -457,6 +469,7 @@ def b_choice_load():
         return
     else:
         answer_b_text()
+        b.goto(((width / 2) - 135), -50)
         b.write(b_choice_text, align = "center", font = ("Courier New", 20, "normal"))
         b_ready = True
         return
@@ -476,7 +489,8 @@ def c_choice_load():
         return
     else:
         answer_c_text()
-        c.write(c_choice_text)
+        c.goto(((width / 2) - 135), -100)
+        c.write(c_choice_text, align = "center", font = ("Courier New", 20, "normal"))
         c_ready = True
         return
 
@@ -499,7 +513,8 @@ def d_choice_load():
         return
     else:
         answer_d_text()
-        d.write(d_choice_text) 
+        d.goto(((width / 2) - 135), -150)
+        d.write(d_choice_text, align = "center", font = ("Courier New", 20, "normal")) 
         d_ready = True
         return
 # def a_choice_wrong():
@@ -520,23 +535,25 @@ def a_choice_selected():
     global current_question_number
     #choice_selected = 
     #if 
+    a_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
-        return
+        choice_validity = 1
+        #return
     #if current_question_number != 1:
     if choice_validity == 1:
         correct_choice = "a"
         #a.clear()
-        a.color("white", "green")
+        a.color("green", "green")
         a.stamp()
-        a.color("white", "white")
+        a.color("black", "black")
         a.write(correct_msg)
     if choice_validity != 1:
         choice_validifier()
         #a.clear()
-        a.color("white", "red")
+        a.color("red", "red")
         a.stamp()
-        a.color("white", "white")
+        a.color("black", "black")
         a.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     # if correct_choice == "a":
     return
@@ -550,23 +567,24 @@ def b_choice_selected():
     global no_msgs
     global current_question_number
     global correct_choice
+    b_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
-        return
+        #return
     # if current_question_number != 1:
     if choice_validity == 2:
         correct_choice = "b"
         #b.clear()
-        b.color("white", "white")
+        b.color("green", "green")
         b.stamp()
-        b.color("white", "white")
+        b.color("black", "black")
         b.write(correct_msg)
     if choice_validity != 2:
         choice_validifier()
         #b.clear()
-        b.color("white", "red")
+        b.color("red", "red")
         b.stamp()
-        b.color("white", "white")
+        b.color("black", "black")
         b.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     return
 
@@ -579,21 +597,24 @@ def c_choice_selected():
     global no_msgs
     global current_question_number
     global correct_choice
+    c_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
-        return
+        #return
     # if current_question_number != 1:
     if choice_validity == 3:
         correct_choice = "c"
         #c.clear()
-        c.color("white", "white")
+        c.color("green", "green")
         c.stamp()
-        c.color("white", "white")
+        c.color("black", "black")
         c.write(correct_msg)
     if choice_validity != 3:
         choice_validifier()
         #c.clear()
-        c.color("white", "white")
+        c.color("red", "red")
+        c.stamp()
+        c.color("black", "black")
         c.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     return
 
@@ -606,21 +627,24 @@ def d_choice_selected():
     global no_msgs
     global current_question_number
     global correct_choice
+    d_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
-        return
+        #return
     # if current_question_number != 1:
     if choice_validity == 4:
         correct_choice = "d"
         #d.clear()
-        d.color("white", "white")
+        d.color("green", "green")
         d.stamp()
-        d.color("white", "white")
+        d.color("black", "black")
         d.write(correct_msg)
-    if choice_validity != 4:
         choice_validifier()
+    if choice_validity != 4:
         #d.clear()
-        d.color("white", "white")
+        d.color("red", "red")
+        d.stamp()
+        d.color("black", "black")
         d.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
     return
             
@@ -665,7 +689,7 @@ def step_checker():
     if load_done == False:
         #screen.bgcolor("blue")
         if question_load_done == True:
-            screen.bgcolor("orange")
+            #screen.bgcolor("orange")
             a_choice_load()
             ##answer_a_text()
             if a_ready == True:
@@ -692,7 +716,7 @@ def step_checker():
 
 def load_complete():
     global load_done
-    screen.bgcolor("purple")
+    #screen.bgcolor("purple")
     if load_done == True:
         step_checker()
         screen.ontimer(load_complete, 500)
