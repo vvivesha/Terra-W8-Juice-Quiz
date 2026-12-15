@@ -14,6 +14,7 @@
 - Download main.py, and locate it in your File Explorer App.
 - Double-click to open and launch main.py
 - If a blue "Windows Protected Your PC" screen pops up, click "More Info", then "Run Anyway" if you wish to proceed.
+<img width="529" height="490" alt="windows bruh" src="https://github.com/user-attachments/assets/d02e18a7-829b-40f3-8d26-ae5532998dc5" />
 
 ## The Game:
 - Use "a", "b", "c", or "d" buttons to navigate the question-quiz game!
@@ -27,3 +28,5 @@
 - I alsow wanted to try making a non-game project, and a quiz was one of the more prominent and seemingly feasible project-ideas that initially came to mind!
 
 ## Game-in-action-images:
+<img width="486" height="462" alt="ss" src="https://github.com/user-attachments/assets/f781f998-07b6-4270-8c5d-2ef3eb4f06fa" />
+<img width="335" height="418" alt="ss2" src="https://github.com/user-attachments/assets/6ace85b3-f8c4-433f-80fe-dd312bcd4ba3" />
