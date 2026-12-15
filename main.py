@@ -217,11 +217,13 @@ def question_load(): #manual call
         #q.write("Tutorial Question: What is one kitchen appliance that you can use to make juice?", align = "center", font = ("Verdana", 20, "bold"))
         question_text = "Tutorial Question: What is one kitchen appliance that you can use to make juice?"
     #screen.bgcolor("white")
+    q.clear()
     q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
     question_load_done = True
     return
     #else:
     question_picker()
+    q.clear()
     q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
     question_load_done = True
     if easier > 0:
@@ -441,6 +443,7 @@ def a_choice_load(): #manual call
     global a_choice_text
     #a_key_clicked = True
     #screen.bgcolor("green")
+    a.clear()
     a_turtle_presets()
     tutorial_mode = False
     if tutorial_mode == True:
@@ -469,6 +472,7 @@ def b_choice_load():
     global tutorial_mode
     global b_ready
     global b_choice_text
+    b.clear()
     b_turtle_presets()
     tutorial_mode = False
     if tutorial_mode == True:
@@ -493,6 +497,7 @@ def c_choice_load():
     global tutorial_mode
     global c_ready
     global c_choice_text
+    c.clear()
     c_turtle_presets()
     tutorial_mode = False
     if tutorial_mode == True:
@@ -518,6 +523,7 @@ def d_choice_load():
     global d_ready
     global d_choice_text
     tutorial_mode = False
+    d.clear()
     d_turtle_presets()
     if tutorial_mode == True:
         #d.clear()
@@ -545,11 +551,6 @@ def d_choice_load():
 #     #global incorrect
 #     global tutorial_mode
 
-def a_select():
-    global a_selected
-    a_selected = True
-    a_choice_selected()
-
 def a_choice_selected():
     global correct
     #global incorrect
@@ -563,6 +564,7 @@ def a_choice_selected():
     global current_question_number
     global move_on_cue
     global a_selected
+    global load_done
     #choice_selected = 
     #if 
     a_turtle_presets()
@@ -601,10 +603,10 @@ def a_choice_selected():
         choice_validity = "N/A"
     return
 
-def b_select():
-    global b_selected
-    b_selected = True
-    b_choice_selected()
+def a_select():
+    global a_selected
+    a_selected = True
+    a_choice_selected()
 
 def b_choice_selected():
     global correct
@@ -617,6 +619,7 @@ def b_choice_selected():
     global correct_choice
     global move_on_cue
     global b_selected
+    global load_done
     b_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
@@ -625,7 +628,7 @@ def b_choice_selected():
     if choice_validity == 2:
         correct_choice = "b"
         #b.clear()
-        if selected == True: 
+        if b_selected == True: 
             b.color("green", "green")
             b.stamp()
             b_selected = False
@@ -652,10 +655,10 @@ def b_choice_selected():
         choice_validity = "N/A"
     return
 
-def c_select():
-    global c_selected
-    c_selected = True
-    c_choice_selected()
+def b_select():
+    global b_selected
+    b_selected = True
+    b_choice_selected()
 
 def c_choice_selected():
     global correct
@@ -668,6 +671,7 @@ def c_choice_selected():
     global correct_choice
     global move_on_cue
     global c_selected
+    global load_done
     c_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
@@ -702,19 +706,10 @@ def c_choice_selected():
         choice_validity = "N/A"
     return
 
-def d_select():
-    global d_selected
-    global passes
-    passes += 1
-    d_selected = True
-    d_choice_selected()
-    if passes > 1:
-        
-        #if d_selected == False:
-            
-        if load_done == True:
-            choice_validity = "N/A"
-    return
+def c_select():
+    global c_selected
+    c_selected = True
+    c_choice_selected()
 
 def d_choice_selected():
     global correct
@@ -727,6 +722,7 @@ def d_choice_selected():
     global correct_choice
     global move_on_cue
     global d_selected
+    global load_done
     d_turtle_presets()
     if current_question_number == 1:
         correct_choice = "a"
@@ -743,7 +739,7 @@ def d_choice_selected():
             d.write(correct_msg, align = "center", font = ("Courier New", 20, "italic"))
             d.goto(((width / 2) - 135), -130)
             d_selected = False
-            #load_done = True
+            load_done = True
     if choice_validity != 4:
         #d.clear()
         choice_validifier()
@@ -755,12 +751,25 @@ def d_choice_selected():
             d.write(wrong_msg, align = "center", font = ("Courier New", 20, "normal"))
             d.goto(((width / 2) - 135), -130)
             d_selected = False
-            #load_done = True
+            load_done = True
         move_on_cue = True
     if load_done == True:
         choice_validity = "N/A"
     return
             
+def d_select():
+    global d_selected
+    global passes
+    passes += 1
+    d_selected = True
+    d_choice_selected()
+    if passes > 1:
+        
+        #if d_selected == False:
+            
+        if load_done == True:
+            choice_validity = "N/A"
+    return
 
 def frequent_check():
     global question_load_done
@@ -855,14 +864,14 @@ def step_checker():
     frequent_check()
     screen.ontimer(step_checker, 500)
 
-def load_complete():
-    global load_done
-    #screen.bgcolor("purple")
-    if load_done == True:
-        step_checker()
-        screen.ontimer(load_complete, 500)
+# def load_complete():
+#     global load_done
+#     #screen.bgcolor("purple")
+#     if load_done == True:
+#         step_checker()
+#         screen.ontimer(load_complete, 500)
 
-load_complete()
+#load_complete()
 
 def new_question():
     screen.bgcolor("blue")
