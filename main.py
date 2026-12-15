@@ -188,52 +188,52 @@ def question_load(): #manual call
     #screen.bgcolor("white")
     if current_question_number > 3:
         question_picker()
-    if tutorial_mode == True:  #elif or just if??
+    #if tutorial_mode == True:  #elif or just if??
         #screen.bgcolor("orange")
         #current_question_number += 1
-        if current_question_number == 0:
-            # #q.clear()
-            # screen.bgcolor("yellow")
-            # #time.sleep(1.5)
-            # #a.goto(q_spot)
-            # a.write("hiiiii", align = "center", font = ("Verdana", 20, "bold"))
-            # #q.write("Select any answer \n(they're all correct) \nand explore the screen!", align = "center", font = ("Verdana", 20, "bold"))
-            # question_text = "Select any answer \n(they're all correct) \nand explore the screen!"
-            # question_load_done = True
-            # #return
-            current_question_number = 1
-        if current_question_number == 1:
-            q.clear()
-            #q.write("Tutorial Question: What is a key ingredient in apple juice??", align = "center", font = ("Verdana", 20, "bold"))
-            question_text = "Tutorial Question: \nWhat is a key ingredient \nin apple juice??"
-            #return
-        elif current_question_number == 2:
-            q.clear()
-            #q.write("Tutorial Question: Which of the following juices is a cold color?", align = "center", font = ("Verdana", 20, "bold"))
-            question_text = "Tutorial Question: Which of the following juices is a cold color?"
-            #return
-        elif current_question_number == 3:
-            q.clear()
-            #q.write("Tutorial Question: What is one kitchen appliance that you can use to make juice?", align = "center", font = ("Verdana", 20, "bold"))
-            question_text = "Tutorial Question: What is one kitchen appliance that you can use to make juice?"
-        #screen.bgcolor("white")
-        q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
-        question_load_done = True
+    if current_question_number == 0:
+        # #q.clear()
+        # screen.bgcolor("yellow")
+        # #time.sleep(1.5)
+        # #a.goto(q_spot)
+        # a.write("hiiiii", align = "center", font = ("Verdana", 20, "bold"))
+        # #q.write("Select any answer \n(they're all correct) \nand explore the screen!", align = "center", font = ("Verdana", 20, "bold"))
+        # question_text = "Select any answer \n(they're all correct) \nand explore the screen!"
+        # question_load_done = True
+        # #return
+        current_question_number = 1
+    if current_question_number == 1:
+        q.clear()
+        #q.write("Tutorial Question: What is a key ingredient in apple juice??", align = "center", font = ("Verdana", 20, "bold"))
+        question_text = "Tutorial Question: \nWhat is a key ingredient \nin apple juice??"
+        #return
+    elif current_question_number == 2:
+        q.clear()
+        #q.write("Tutorial Question: Which of the following juices is a cold color?", align = "center", font = ("Verdana", 20, "bold"))
+        question_text = "Tutorial Question: Which of the following juices is a cold color?"
+        #return
+    elif current_question_number == 3:
+        q.clear()
+        #q.write("Tutorial Question: What is one kitchen appliance that you can use to make juice?", align = "center", font = ("Verdana", 20, "bold"))
+        question_text = "Tutorial Question: What is one kitchen appliance that you can use to make juice?"
+    #screen.bgcolor("white")
+    q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
+    question_load_done = True
+    return
+    #else:
+    question_picker()
+    q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
+    question_load_done = True
+    if easier > 0:
+        easier -= 1
+        #return
+        #screen.bgcolor("pink")
         return
-    else:
-        question_picker()
-        q.write(question_text, align = "center", font = ("Verdana", 20, "normal"))
-        question_load_done = True
-        if easier > 0:
-            easier -= 1
-            #return
-            #screen.bgcolor("pink")
-            return
-        elif harder > 0:
-            harder -= 1
-            #return
-            #screen.bgcolor("pink")
-            return
+    elif harder > 0:
+        harder -= 1
+        #return
+        #screen.bgcolor("pink")
+        return
 
 def choice_validifier():
     global correct_choice
@@ -770,6 +770,7 @@ def frequent_check():
     global b_selected
     global c_selected
     global d_selected
+    global current_question_number
     if load_done == True: 
         if a_selected == True or b_selected == True or c_selected == True or d_selected == True:
             load_done = False
@@ -777,6 +778,8 @@ def frequent_check():
             b.clear()
             c.clear()
             d.clear()
+            current_question_number += 1
+            question_load()
             step_checker()
             #return #???
     if move_on_cue == True:
